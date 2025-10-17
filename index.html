@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Untuk Aisah — Cinta dari Hati</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root {
+      --bg1: #0b1120;
+      --bg2: #1a2035;
+      --accent: #ff0505;
+      --light: #ffffff; /* ubah jadi putih */
+      --text: #e5e9f0;
+    }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Poppins", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at center, var(--bg2) 0%, var(--bg1) 100%);
+      color: var(--text);
+    }
+
+    .center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px 40px;
+      max-width: 750px;
+      box-shadow: 0 0 30px rgba(255, 107, 129, 0.3);
+      backdrop-filter: blur(8px);
+      animation: fadeIn 2s ease forwards;
+    }
+
+    h1 {
+      font-size: 42px;
+      color: var(--light); /* putih */
+      margin-bottom: 10px;
+      animation: pulse 3s infinite ease-in-out;
+      text-shadow: 0 0 10px rgba(255,255,255,0.7);
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #f2f3f5;
+      margin-bottom: 20px;
+      animation: textFade 2s ease forwards;
+    }
+
+    .name {
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* LOVE GLOWING BESAR DI TENGAH */
+    .big-heart {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 200px;
+      height: 200px;
+      background: var(--accent);
+      transform: translate(-50%, -50%) rotate(45deg);
+      box-shadow: 0 0 60px rgba(255,107,129,0.9), 0 0 120px rgba(255,107,129,0.5);
+      animation: heartBeat 2s infinite ease-in-out;
+      z-index: 1;
+    }
+
+    .big-heart::before, .big-heart::after {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .big-heart::before {
+      top: -100px;
+      left: 0;
+    }
+
+    .big-heart::after {
+      left: -100px;
+      top: 0;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: translate(-50%, -50%) rotate(45deg) scale(1); }
+      50% { transform: translate(-50%, -50%) rotate(45deg) scale(1.1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes textFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); color: var(--light); }
+      50% { transform: scale(1.05); color: #fff; }
+    }
+
+    .heart {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: var(--accent);
+      transform: rotate(45deg);
+      animation: floatUp 6s linear infinite;
+      opacity: 0.9;
+    }
+
+    .heart::before, .heart::after {
+      content: "";
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -15px; left: 0; }
+    .heart::after { left: -15px; top: 0; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(45deg) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(45deg) scale(1.3); opacity: 0; }
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #fff;
+      border-radius: 50%;
+      animation: sparkleTwinkle 2s infinite ease-in-out;
+    }
+
+    @keyframes sparkleTwinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.4); }
+    }
+
+    .marquee {
+      position: fixed;
+      bottom: 10px;
+      left: 0;
+      width: 100%;
+      font-size: 22px;
+      color: var(--light);
+      text-shadow: 0 0 8px var(--accent);
+      animation: scrollText 15s linear infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes scrollText {
+      from { transform: translateX(100%); }
+      to { transform: translateX(-100%); }
+    }
+
+    #musicBtn {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(255,107,129,0.6);
+      display: none;
+    }
+
+    #musicBtn:hover {
+      background: #ff7f95;
+    }
+  </style>
+</head>
+<body>
+  <div class="big-heart"></div>
+
+  <div class="center">
+    <div class="card">
+      <h1>Untuk <span class="name">Aisah Tercinta</span> 💖</h1>
+      <p>
+        Cintaku, setiap detik bersamamu adalah keindahan yang tak tergantikan.<br>
+        Dalam setiap hembusan napas, ada namamu yang terukir di hatiku.<br>
+        Aku bersyukur karena Tuhan telah mempertemukanku denganmu —<br>
+        wanita yang membuat dunia terasa lebih hangat, lebih indah, dan lebih berarti.
+      </p>
+      <p>
+        Terima kasih telah hadir dalam hidupku, memberi warna di setiap langkahku.<br>
+        Aku akan selalu menjaga cinta ini, selamanya untukmu, <span class="name">Sayangku Aisah</span>. 💞
+      </p>
+    </div>
+  </div>
+
+  <div class="marquee">💘 Aku mencintaimu, Aisah... Selamanya di hatiku 💘</div>
+
+  <audio id="loveMusic" loop autoplay>
+    <source src="https://cdn.pixabay.com/download/audio/2023/06/14/audio_91ec82e5b0.mp3?filename=romantic-piano-melody-145166.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="musicBtn">💖 Putar Musik Romantis</button>
+
+  <script>
+    const audio = document.getElementById('loveMusic');
+    const btn = document.getElementById('musicBtn');
+
+    audio.play().catch(() => { btn.style.display = 'block'; });
+    btn.addEventListener('click', () => { audio.play(); btn.style.display = 'none'; });
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 300);
+
+    function createSparkle() {
+      const sp = document.createElement('div');
+      sp.className = 'sparkle';
+      sp.style.left = Math.random() * 100 + 'vw';
+      sp.style.top = Math.random() * 100 + 'vh';
+      sp.style.animationDuration = (1 + Math.random() * 2) + 's';
+      document.body.appendChild(sp);
+      setTimeout(() => sp.remove(), 3000);
+    }
+    setInterval(createSparkle, 200);
+  </script>
+</body>
+</html>
